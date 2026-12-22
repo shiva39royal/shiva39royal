@@ -142,7 +142,7 @@ flagged for review rather than guessed.
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api?username=shiva39royal&show_icons=true&include_all_commits=true&rank_icon=github&border_radius=6&bg_color=0D1117&border_color=2A313C&title_color=E6EDF3&text_color=9198A1&icon_color=E3B341&ring_color=E3B341" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api?username=shiva39royal&show_icons=true&include_all_commits=true&rank_icon=github&border_radius=6&bg_color=0D1117&border_color=2A313C&title_color=E6EDF3&text_color=9198A1&icon_color=E3B341&ring_color=E3B341&hide_rank=false" />
     <img height="165" src="https://github-readme-stats.vercel.app/api?username=shiva39royal&show_icons=true&include_all_commits=true&rank_icon=github&border_radius=6&bg_color=FFFFFF&border_color=D0D7DE&title_color=1F2328&text_color=59636E&icon_color=9A6700&ring_color=9A6700" alt="GitHub stats for shiva39royal" />
   </picture>
   <picture>
@@ -151,12 +151,7 @@ flagged for review rather than guessed.
   </picture>
 </p>
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-activity-graph.vercel.app/graph?username=shiva39royal&bg_color=0D1117&color=9198A1&title_color=E6EDF3&line=E3B341&point=E6EDF3&area=true&area_color=E3B341&hide_border=true&radius=6&custom_title=Contribution%20activity" />
-  <img width="100%" src="https://github-readme-activity-graph.vercel.app/graph?username=shiva39royal&bg_color=FFFFFF&color=59636E&title_color=1F2328&line=9A6700&point=1F2328&area=true&area_color=9A6700&hide_border=true&radius=6&custom_title=Contribution%20activity" alt="Contribution activity graph for shiva39royal" />
-</picture>
-
-<sub>These cards update live from public GitHub data. The build log above also counts private work.</sub>
+<sub>These cards update live from public GitHub data, and GitHub shows the full contribution calendar below this README. The build log above also counts private work.</sub>
 
 <details>
 <summary><b>Other projects</b></summary>
