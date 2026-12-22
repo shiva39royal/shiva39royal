@@ -148,7 +148,6 @@ def hero():
              + font_face("inter-latin-400-normal.woff2", "HInter", 400, tag1 + tag2)
              + font_face("jetbrains-mono-latin-500-normal.woff2", "HMono", 500, mono_text))
     IF, MF = "HInter, " + SANS, "HMono, " + MONO
-    avatar = base64.b64encode((VENDOR / "avatar.jpg").read_bytes()).decode()
 
     style = fonts + """
     .pulse { stroke-dasharray: 26 340; animation: run 3.2s linear infinite; }
@@ -156,7 +155,6 @@ def hero():
     @keyframes run { from { stroke-dashoffset: 366; } to { stroke-dashoffset: 0; } }
     .lamp { animation: breathe 3s ease-in-out infinite; }
     @keyframes breathe { 0%,100% { opacity: .55; } 50% { opacity: 1; } }
-    .dot { animation: breathe 1.8s ease-in-out infinite; }
     """
     defs = f"""
     <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0A0B0F"/><stop offset="1" stop-color="#0F1117"/></linearGradient>
@@ -167,14 +165,12 @@ def hero():
     <linearGradient id="hz" x1="0" x2="1"><stop offset="0" stop-color="#FF8C1A" stop-opacity="0"/><stop offset=".5" stop-color="#FFB15C" stop-opacity=".9"/><stop offset="1" stop-color="#FF8C1A" stop-opacity="0"/></linearGradient>
     <linearGradient id="nm" x1="0" x2="1"><stop offset="0" stop-color="#FFC16B"/><stop offset="1" stop-color="#FF7A00"/></linearGradient>
     <linearGradient id="fadeL" x1="0" x2="1"><stop offset="0" stop-color="#0B0C10"/><stop offset=".55" stop-color="#0B0C10" stop-opacity=".9"/><stop offset="1" stop-color="#0B0C10" stop-opacity="0"/></linearGradient>
-    <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFC16B"/><stop offset="1" stop-color="#FF5A00"/></linearGradient>
     <filter id="blur6"><feGaussianBlur stdDeviation="6"/></filter>
     <filter id="blur2"><feGaussianBlur stdDeviation="2"/></filter>
     <filter id="noise" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" stitchTiles="stitch"/>
       <feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .05 0"/></filter>
     <clipPath id="frame"><rect width="{W}" height="{H}" rx="22"/></clipPath>
     <clipPath id="ground"><rect x="0" y="{VY}" width="{W}" height="{H - VY}"/></clipPath>
-    <clipPath id="av"><circle cx="150" cy="166" r="72"/></clipPath>
     """
     b = [f'<rect width="{W}" height="{H}" fill="url(#bg)"/>',
          f'<circle cx="960" cy="150" r="470" fill="url(#g1)"/>',
@@ -234,26 +230,21 @@ def hero():
     b.append(f'<rect x="0" y="0" width="760" height="{H}" fill="url(#fadeL)"/>')
     b.append(f'<rect width="{W}" height="{H}" filter="url(#noise)"/>')
 
-    # avatar
-    b.append(f'<circle cx="150" cy="166" r="92" fill="#FF8C1A" opacity=".18" filter="url(#blur6)"/>')
-    b.append(f'<circle cx="150" cy="166" r="80" fill="none" stroke="url(#ring)" stroke-width="3"/>')
-    b.append(f'<circle cx="150" cy="166" r="88" fill="none" stroke="#FFFFFF" stroke-opacity=".08"/>')
-    b.append(f'<image href="data:image/jpeg;base64,{avatar}" x="78" y="94" width="144" height="144" clip-path="url(#av)" preserveAspectRatio="xMidYMid slice"/>')
-    b.append(f'<circle cx="207" cy="223" r="12" fill="#0B0C10"/><circle class="dot" cx="207" cy="223" r="7" fill="#3FD08F"/>')
     # identity
-    b.append(txt(262, 112, eyebrow, "#FF9A33", 13, fam=MF, weight=500, ls=2.2))
-    b.append(txt(258, 168, name1, "#F5F7FA", 50, fam=IF, weight=800, ls=-1))
-    b.append(txt(258, 224, name2, "url(#nm)", 50, fam=IF, weight=800, ls=-1))
-    b.append(txt(80, 300, tag1, "#B9C1CC", 21, fam=IF))
-    b.append(txt(80, 330, tag2, "#B9C1CC", 21, fam=IF))
+    b.append(txt(80, 104, eyebrow, "#FF9A33", 13, fam=MF, weight=500, ls=2.2))
+    b.append(txt(76, 172, name1, "#F5F7FA", 60, fam=IF, weight=800, ls=-1.5))
+    b.append(txt(76, 236, name2, "url(#nm)", 60, fam=IF, weight=800, ls=-1.5))
+    b.append(f'<rect x="80" y="258" width="56" height="3" rx="1.5" fill="#FF8C1A"/>')
+    b.append(txt(80, 298, tag1, "#B9C1CC", 21, fam=IF))
+    b.append(txt(80, 328, tag2, "#B9C1CC", 21, fam=IF))
     # glass stat cards
     for i, (num, lab, ic) in enumerate(HERO_STATS):
         cx = 80 + i * 214
-        b.append(f'<rect x="{cx}" y="372" width="200" height="92" rx="16" fill="#FFFFFF" fill-opacity=".04" stroke="#FFFFFF" stroke-opacity=".10"/>')
-        b.append(f'<rect x="{cx + 16}" y="388" width="30" height="30" rx="9" fill="#FF8C1A" fill-opacity=".14"/>')
-        b.append(icon(ic, cx + 22, 394, 18, "#FFA347"))
-        b.append(txt(cx + 56, 408, lab, "#8E97A3", 10.5, fam=MF, weight=500, ls=1))
-        b.append(txt(cx + 16, 450, num, "#F5F7FA", 28, fam=IF, weight=800))
+        b.append(f'<rect x="{cx}" y="364" width="200" height="92" rx="16" fill="#FFFFFF" fill-opacity=".04" stroke="#FFFFFF" stroke-opacity=".10"/>')
+        b.append(f'<rect x="{cx + 16}" y="380" width="30" height="30" rx="9" fill="#FF8C1A" fill-opacity=".14"/>')
+        b.append(icon(ic, cx + 22, 386, 18, "#FFA347"))
+        b.append(txt(cx + 56, 400, lab, "#8E97A3", 10.5, fam=MF, weight=500, ls=1))
+        b.append(txt(cx + 16, 442, num, "#F5F7FA", 28, fam=IF, weight=800))
     b.append(txt(80, H - 24, caption, "#5E6672", 11, fam=MF, weight=500, ls=1.5))
     body = (f'<g clip-path="url(#frame)">{"".join(b)}</g>'
             f'<rect x=".5" y=".5" width="{W - 1}" height="{H - 1}" rx="22" fill="none" stroke="#FFFFFF" stroke-opacity=".08"/>')
