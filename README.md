@@ -25,7 +25,7 @@
 <a id="about"></a>
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/headers/about.svg" /><img src="assets/light/headers/about.svg" width="100%" alt="About me" /></picture>
 
-I'm **Shiva**, an **AI Application Developer** who builds the software behind safer, smarter railways.
+I'm **KALYAN**, an **AI Application Developer** who builds the software behind safer, smarter railways.
 
 In one quarter I've built **six railway engineering tools**, with **123k+ lines of code** and **122 commits** across 21 branches.
 They take a station's raw documents (Signal Interlocking Plans, Engineering Scale Plans, layout PDFs, scans and
