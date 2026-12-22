@@ -130,20 +130,21 @@ def font_face(file, family, weight, text):
 
 # ------------------------------------------------------------------ hero
 
-HERO_STATS = [("122", "COMMITS · Q4 2026", "git-commit-horizontal"), ("6", "RAILWAY TOOLS", "train-track"),
-              ("100%", "OFFLINE-FIRST", "wifi-off")]
+HERO_STATS = [("123k+", "LINES OF CODE", "code-xml"), ("122", "COMMITS · Q4", "git-commit-horizontal"),
+              ("6", "RAILWAY TOOLS", "train-track"), ("100%", "OFFLINE", "wifi-off")]
 
 
 def hero():
     W, H = 1280, 520
     VX, VY = 930, 236
-    eyebrow = "RAILWAY SIGNALLING  ·  KAVACH  ·  CAD"
+    eyebrow = "AI APPLICATION DEVELOPER  ·  RAILWAY SIGNALLING"
     name1, name2 = "Shiva Kalyan Rayal", "Darapaneni"
-    tag1 = "I build offline engineering software that turns"
-    tag2 = "station drawings into KAVACH-ready data."
+    tag1 = "I build AI-powered, offline-first tools that turn"
+    tag2 = "railway station drawings into KAVACH-ready data."
     caption = "KAVACH · RDSO/SPN/196/2020"
+    badge = "OPEN TO COLLABORATION"
     sans_text = name1 + name2 + tag1 + tag2 + "".join(s[0] for s in HERO_STATS) + "0123456789%"
-    mono_text = eyebrow + caption + "".join(s[1] for s in HERO_STATS)
+    mono_text = eyebrow + caption + badge + "".join(s[1] for s in HERO_STATS)
     fonts = (font_face("inter-latin-800-normal.woff2", "HInter", 800, name1 + name2 + "0123456789%")
              + font_face("inter-latin-400-normal.woff2", "HInter", 400, tag1 + tag2)
              + font_face("jetbrains-mono-latin-500-normal.woff2", "HMono", 500, mono_text))
@@ -231,25 +232,30 @@ def hero():
     b.append(f'<rect width="{W}" height="{H}" filter="url(#noise)"/>')
 
     # identity
-    b.append(txt(80, 104, eyebrow, "#FF9A33", 13, fam=MF, weight=500, ls=2.2))
-    b.append(txt(76, 172, name1, "#F5F7FA", 60, fam=IF, weight=800, ls=-1.5))
-    b.append(txt(76, 236, name2, "url(#nm)", 60, fam=IF, weight=800, ls=-1.5))
-    b.append(f'<rect x="80" y="258" width="56" height="3" rx="1.5" fill="#FF8C1A"/>')
-    b.append(txt(80, 298, tag1, "#B9C1CC", 21, fam=IF))
-    b.append(txt(80, 328, tag2, "#B9C1CC", 21, fam=IF))
+    bw_ = len(badge) * 11 * 0.6 + len(badge) * 1.2 + 44
+    b.append(f'<rect x="80" y="52" width="{bw_:.0f}" height="30" rx="15" fill="#3FD08F" fill-opacity=".10" stroke="#3FD08F" stroke-opacity=".45"/>')
+    b.append(f'<circle cx="99" cy="67" r="4.5" fill="#3FD08F"/><circle class="lamp" cx="99" cy="67" r="9" fill="#3FD08F" opacity=".35" filter="url(#blur2)"/>')
+    b.append(txt(112, 71, badge, "#7BE8B4", 11, fam=MF, weight=500, ls=1.2))
+    b.append(txt(80, 118, eyebrow, "#FF9A33", 13, fam=MF, weight=500, ls=2.2))
+    b.append(txt(76, 180, name1, "#F5F7FA", 58, fam=IF, weight=800, ls=-1.5))
+    b.append(txt(76, 240, name2, "url(#nm)", 58, fam=IF, weight=800, ls=-1.5))
+    b.append(f'<rect x="80" y="262" width="56" height="3" rx="1.5" fill="#FF8C1A"/>')
+    b.append(txt(80, 300, tag1, "#B9C1CC", 20, fam=IF))
+    b.append(txt(80, 328, tag2, "#B9C1CC", 20, fam=IF))
     # glass stat cards
     for i, (num, lab, ic) in enumerate(HERO_STATS):
-        cx = 80 + i * 214
-        b.append(f'<rect x="{cx}" y="364" width="200" height="92" rx="16" fill="#FFFFFF" fill-opacity=".04" stroke="#FFFFFF" stroke-opacity=".10"/>')
-        b.append(f'<rect x="{cx + 16}" y="380" width="30" height="30" rx="9" fill="#FF8C1A" fill-opacity=".14"/>')
-        b.append(icon(ic, cx + 22, 386, 18, "#FFA347"))
-        b.append(txt(cx + 56, 400, lab, "#8E97A3", 10.5, fam=MF, weight=500, ls=1))
-        b.append(txt(cx + 16, 442, num, "#F5F7FA", 28, fam=IF, weight=800))
+        cx = 80 + i * 172
+        b.append(f'<rect x="{cx}" y="360" width="160" height="92" rx="16" fill="#FFFFFF" fill-opacity=".04" stroke="#FFFFFF" stroke-opacity=".10"/>')
+        b.append(f'<rect x="{cx + 16}" y="376" width="30" height="30" rx="9" fill="#FF8C1A" fill-opacity=".14"/>')
+        b.append(icon(ic, cx + 22, 382, 18, "#FFA347"))
+        b.append(txt(cx + 56, 396, lab, "#8E97A3", 10.5, fam=MF, weight=500, ls=1))
+        b.append(txt(cx + 16, 438, num, "#F5F7FA", 28, fam=IF, weight=800))
     b.append(txt(80, H - 24, caption, "#5E6672", 11, fam=MF, weight=500, ls=1.5))
     body = (f'<g clip-path="url(#frame)">{"".join(b)}</g>'
             f'<rect x=".5" y=".5" width="{W - 1}" height="{H - 1}" rx="22" fill="none" stroke="#FFFFFF" stroke-opacity=".08"/>')
-    return svg(W, H, body, "Shiva Kalyan Rayal Darapaneni: railway signalling software. I build offline engineering software "
-               "that turns station drawings into KAVACH-ready data. 122 commits in Q4 2026, 6 railway tools, offline-first.",
+    return svg(W, H, body, "Shiva Kalyan Rayal Darapaneni, AI Application Developer, railway signalling. Open to collaboration. "
+               "I build AI-powered, offline-first tools that turn railway station drawings into KAVACH-ready data. "
+               "123k+ lines of code, 122 commits in Q4 2026, 6 railway tools, 100% offline.",
                style, defs)
 
 
@@ -258,6 +264,11 @@ def hero():
 NAV = [("projects", "Projects", "folder-kanban"), ("toolchain", "Toolchain", "workflow"),
        ("case-studies", "Case studies", "book-open"), ("tech-stack", "Tech stack", "layers"),
        ("build-log", "Build log", "chart-column"), ("contact", "Contact", "send")]
+
+
+def linkedin_mark(bx, by, size):
+    return (f'<rect x="{bx}" y="{by}" width="{size}" height="{size}" rx="{size * .18:.1f}" fill="#0A66C2"/>'
+            + txt(bx + size * .5, by + size * .78, "in", "#FFFFFF", size * .72, weight=800, anchor="middle", ls=-.5))
 
 
 def button(p, label, ic, w=196, primary=False, brand_slug=None):
@@ -269,7 +280,12 @@ def button(p, label, ic, w=196, primary=False, brand_slug=None):
     lw = tw(label, 15, 600)
     total = 20 + 10 + lw
     x0 = (w - total) / 2
-    ico = brand(brand_slug, x0, 16, 20, icol) if brand_slug else icon(ic, x0, 16, 20, icol)
+    if brand_slug == "@linkedin":
+        ico = linkedin_mark(x0, 16, 20)
+    elif brand_slug:
+        ico = brand(brand_slug, x0, 16, 20, icol)
+    else:
+        ico = icon(ic, x0, 16, 20, icol)
     body = (f'<rect x=".5" y=".5" width="{w - 1}" height="{H - 1}" rx="12" fill="{fill}" stroke="{stroke}"/>'
             + ico + txt(x0 + 30, 31.5, label, fg, 15, weight=600))
     return svg(w, H, body, label)
@@ -508,8 +524,8 @@ def techgrid(p):
 
 WEEKS = [("5 Oct", 1), ("", 14), ("", 1), ("", 7), ("2 Nov", 0), ("", 1), ("", 3), ("", 17),
          ("30 Nov", 8), ("", 31), ("", 29), ("21 Dec", 10)]
-KPIS = [("122", "commits on railway tools", "git-commit-horizontal"), ("6", "tools since Oct 2026", "train-track"),
-        ("21", "branches across the tools", "git-branch"), ("55 / 42", "% TypeScript / Python", "code-xml")]
+KPIS = [("123k+", "lines of code", "code-xml"), ("122", "commits", "git-commit-horizontal"),
+        ("6", "railway tools", "train-track"), ("21", "branches", "git-branch"), ("51 / 47", "% Python / TS", "binary")]
 MILESTONES = [
     ("10 Oct", "DWG Layout Viewer", "first commit · 27 commits", False),
     ("24 Nov", "X-Tractor", "TOC studio · 57 commits, 8 branches", False),
@@ -525,7 +541,7 @@ def buildlog(p):
     defs = (f'<linearGradient id="bar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{p.accent}"/>'
             f'<stop offset="1" stop-color="{p.accent}" stop-opacity=".55"/></linearGradient>')
     b = [f'<rect x=".5" y=".5" width="{W - 1}" height="{H - 1}" rx="16" fill="{p.bg}" stroke="{p.border}"/>']
-    kw = (W - 48 - 36) / 4
+    kw = (W - 48 - 48) / 5
     for i, (num, lab, ic) in enumerate(KPIS):
         x0 = 24 + i * (kw + 12)
         b.append(f'<rect x="{x0:.1f}" y="24" width="{kw:.1f}" height="92" rx="14" fill="{p.panel}" stroke="{p.border}"/>')
@@ -570,9 +586,9 @@ def buildlog(p):
         b.append(txt(mx + 84, yy + 18, note, p.muted, 12))
     b.append(f'<path d="M1 {H - 36} H{W - 1}" stroke="{p.border}"/>')
     b.append(txt(24, H - 14, "Source: git history of the six railway tools (public and private, all branches), counted 22 Dec 2026. "
-                 "Language split from main-branch code.", p.dim, 10, mono=True))
-    return svg(W, H, "".join(b), "Railway build log: 122 commits across six railway tools and 21 branches from October to "
-               "December 2026, peaking at 31 commits a week in December; 55% TypeScript, 42% Python", defs=defs)
+                 "Lines and languages at each tool's latest branch.", p.dim, 10, mono=True))
+    return svg(W, H, "".join(b), "Railway build log: about 123 thousand lines of code and 122 commits across six railway tools "
+               "and 21 branches from October to December 2026, peaking at 31 commits a week; 51% Python, 47% TypeScript", defs=defs)
 
 
 # ------------------------------------------------------------------ footer
@@ -597,7 +613,7 @@ def footer(p):
 # ------------------------------------------------------------------ main
 
 HEADERS = {
-    "about": ("user-round", "About me", "Who I am and how I work"),
+    "about": ("bot", "About me", "AI Application Developer · railway signalling software"),
     "toolchain": ("workflow", "The KAVACH toolchain", "Six tools, one station workflow"),
     "projects": ("folder-kanban", "Railway projects", "Select a card to open the repository or its case study"),
     "case-studies": ("book-open", "Case studies", "Select a project to expand it"),
@@ -605,11 +621,13 @@ HEADERS = {
     "tech-stack": ("layers", "Tech stack", "Languages, frameworks and libraries used in the railway tools"),
     "build-log": ("chart-column", "Build log", "Railway tools, October to December 2026"),
     "stats": ("activity", "GitHub stats", "Live from GitHub"),
-    "contact": ("send", "Contact", "Railway signalling software, KAVACH data, CAD automation"),
+    "contact": ("handshake", "Let's build together", "Open to collaboration with anyone: teams, start-ups, researchers and railway engineers"),
 }
 
 BUTTONS = {
-    "github": ("Follow on GitHub", None, "github", True, 230),
+    "linkedin": ("Connect on LinkedIn", None, "@linkedin", True, 250),
+    "phone": ("+91 83175 08153", "phone", None, False, 230),
+    "github": ("Follow on GitHub", None, "github", False, 230),
     "scan-cad": ("Explore Scan_CAD", "star", None, False, 230),
     "top": ("Back to top", "arrow-up", None, False, 200),
 }

@@ -25,14 +25,19 @@
 <a id="about"></a>
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/headers/about.svg" /><img src="assets/light/headers/about.svg" width="100%" alt="About me" /></picture>
 
-I'm **Shiva**, and I build **engineering software for railway signalling**, mostly offline tooling for the
-**KAVACH** automatic train-protection system used on Indian Railways. My tools take a station's source documents
-(Signal Interlocking Plans, Engineering Scale Plans, layout PDFs, scans and DWG files) and turn them into what KAVACH
-work needs: true-scale CAD, RFID tag and TIN layouts, Annexure-D tag data with CRC, and Tables of Control.
+I'm **Shiva**, an **AI Application Developer** who builds the software behind safer, smarter railways.
 
-- **Offline by design.** Station drawings stay on site, so every tool runs on one PC with no cloud and no API keys.
-- **No station is hard-coded.** Names, IDs and layouts are read from each drawing.
-- **Reviewable output.** When a value is uncertain, it is flagged for an engineer rather than guessed.
+In one quarter I've built **six railway engineering tools**, with **123k+ lines of code** and **122 commits** across 21 branches.
+They take a station's raw documents (Signal Interlocking Plans, Engineering Scale Plans, layout PDFs, scans and
+DWG files) and turn them into exactly what **KAVACH**, the automatic train-protection system used on Indian
+Railways, needs: true-scale CAD, RFID tag and TIN layouts, Annexure-D tag data with CRC, and Tables of Control.
+Work that is normally drafted by hand becomes a reviewable, repeatable pipeline.
+
+- 🤖 **AI where it earns its place.** OCR that reads scanned drawings, extraction engines that understand layouts, and a fully offline GraphRAG assistant ([Brihaspathi](#other-projects)) that answers with citations.
+- 🛡️ **Offline by design.** Station drawings stay on site, so every tool runs on one PC with no cloud and no API keys.
+- 🧭 **Nothing hard-coded.** Names, IDs and layouts are read from each drawing, so the tools work on any station.
+- ✅ **Built to be trusted.** An uncertain value is flagged for an engineer, never guessed.
+- 🤝 **Open to collaboration with anyone:** teams, start-ups, researchers and fellow railway engineers.
 
 <br/>
 
@@ -54,9 +59,10 @@ work needs: true-scale CAD, RFID tag and TIN layouts, Annexure-D tag data with C
 
 **Highlights**
 
-- **Scan_CAD**: tested on 11 railway layouts (20 pages). Every DWG was read back by an independent reader (LibreDWG) with 0 errors and every object recovered, reproducing 96–100% of the PDF's ink.
-- **X-Tractor**: my most active project, with 57 commits on 8 branches since 24 Nov, CI and golden-file tests.
-- **Track2Tag**: computes a CRC-30 for every Main and Duplicate tag and recomputes the frames the moment a cell is edited.
+- 🚀 **123k+ lines of code and 122 commits in a single quarter** across six railway tools, peaking at 31 commits in one week.
+- 📐 **Scan_CAD**: tested on 11 real railway layouts (20 pages). Every DWG was read back by an independent reader (LibreDWG) with **0 errors** and every object recovered, reproducing **96–100%** of the PDF's ink.
+- 🧮 **X-Tractor**: my most active project, with 57 commits on 8 branches in under a month, CI and golden-file tests.
+- 🏷️ **Track2Tag**: computes a **CRC-30 for every Main and Duplicate tag** and recomputes the frames the moment a cell is edited.
 
 <br/>
 
@@ -178,8 +184,9 @@ work needs: true-scale CAD, RFID tag and TIN layouts, Annexure-D tag data with C
 
 <sub>Live from public GitHub data. GitHub's own contribution calendar appears below this README, and the build log above also counts private work.</sub>
 
+<a id="other-projects"></a>
 <details>
-<summary><b>Other projects</b></summary>
+<summary><b>Other projects</b>: AI apps and desktop tools</summary>
 <br/>
 
 | Project | What it is | Stack |
@@ -197,14 +204,20 @@ work needs: true-scale CAD, RFID tag and TIN layouts, Annexure-D tag data with C
 <a id="contact"></a>
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/headers/contact.svg" /><img src="assets/light/headers/contact.svg" width="100%" alt="Contact" /></picture>
 
-I'm happy to talk about **railway signalling software**, **KAVACH data tooling** and **CAD automation**.
+Got a railway, CAD or AI problem? **Let's build it together.** I collaborate with anyone, from teams and start-ups
+to researchers and fellow railway engineers, on signalling software, KAVACH data tooling, document AI and CAD automation.
 
 <p align="center">
+  <a href="https://www.linkedin.com/in/kalyan-darapaneni-771728171/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/buttons/linkedin.svg" /><img src="assets/light/buttons/linkedin.svg" width="250" alt="Connect on LinkedIn" /></picture></a>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/buttons/phone.svg" /><img src="assets/light/buttons/phone.svg" width="230" alt="Phone: +91 83175 08153" /></picture>
   <a href="https://github.com/shiva39royal"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/buttons/github.svg" /><img src="assets/light/buttons/github.svg" width="230" alt="Follow on GitHub" /></picture></a>
+</p>
+<p align="center">
   <a href="https://github.com/shiva39royal/Scan_CAD"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/buttons/scan-cad.svg" /><img src="assets/light/buttons/scan-cad.svg" width="230" alt="Explore Scan_CAD" /></picture></a>
   <a href="#top"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/buttons/top.svg" /><img src="assets/light/buttons/top.svg" width="200" alt="Back to top" /></picture></a>
 </p>
-<!-- Add verified links here, for example LinkedIn or email, as more buttons. -->
+
+<p align="center"><sub>📞 <b>+91 83175 08153</b> · 💼 <a href="https://www.linkedin.com/in/kalyan-darapaneni-771728171/">linkedin.com/in/kalyan-darapaneni</a></sub></p>
 
 <br/>
 
